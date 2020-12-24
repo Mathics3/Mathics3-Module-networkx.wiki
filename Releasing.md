@@ -18,7 +18,7 @@ update `__version__` in `pymathics/graph/version.py`
 
     $ make ChangeLog
 
-Update `CHANGES.rst` from `ChangeLog`
+Update `NEWS.md` from `ChangeLog`
 
     $ make check
     $ git commit --amend .
@@ -31,9 +31,9 @@ Todo: turn this into a script in `admin-tools`
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
 	$ pyenv local 3.7.7  # Use a version that is not the most recent
 	$ pip install -e git://github.com/Mathics3/pymathics-graph.git#egg=pymathics-graph
-	$ mathics
-	In[1]:= LoadModule["pymathics-graph"]
-	In[2]:= WordCount["A man a plan a name Panama"]
+	$ mathicsscript
+	In[1]:= LoadModule["pymathics.graph"]
+	In[2]:= CompleteKaryTree[3, VertexLabels->True]
 	Ctrl-D
 	$ pip uninstall pymathics-graph
 	$ popd
@@ -41,13 +41,11 @@ Todo: turn this into a script in `admin-tools`
 # Make packages and check
 
     $ (cd ./admin-tools && bash ./make-dist.sh)
-	$ twine check dist/pymathics-graph-$__version__*
+	$ twine check dist/pymathics[_-]graph-$__version__*
 
 # Release on Github
 
 Goto https://github.com/Mathics3/pymathics-graph/releases/news
-
-https://cloudconvert.com/rst-to-md can be used to change the CHANGES.rst section to markdown.
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
@@ -55,19 +53,20 @@ Todo: turn this into a script in `admin-tools`
 
 	$ git pull # to pull down new tag
     $ pushd /tmp/gittest
-	$ pyenv local 3.7.7 # Use a version that is not the most recent
-	$ pip install -e git://github.com/mathics/Mathics.git@${__version__}#egg=mathics
-	$ mathics --version
-	$ mathics -e "1+2"
-	$ mathicsserver
-	$ pip uninstall mathics3
+	$ pyenv local 3.7.9
+	$ pip install -e git://github.com/Mathics3/pymathics-graph.git@${__version__}#egg=pymathics-graph
+	$ mathicsscript
+	In[1]:= LoadModule["pymathics.graph"]
+	In[2]:= CompleteKaryTree[3, VertexLabels->True]
+	Ctrl-D
+	$ pip uninstall pymathics-graph
 	$ popd
 
 # Upload the release to PyPI
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/pymathics-graph-${__version__}*
+$ twine upload dist/pymathics_graph-${__version__}*
 ```
 
 
