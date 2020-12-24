@@ -2,11 +2,11 @@
 
     $ git pull
 
-# Change version in mathics/version.py
+# Change version in pymathics-graph/version.py
 
-On mathics3/pymathics-graph master branch. For each release candidate:
+On Mathics3/pymathics-graph master branch. For each release candidate:
 
-update `__version__` in `mathics/version.py`
+update `__version__` in `pymathics/graph/version.py`
 
 
     $ source pymathics/graph/version.py # to set in POSIX shell
