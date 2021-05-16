@@ -66,7 +66,7 @@ Todo: turn this into a script in `admin-tools`
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/pymathics_graph-${__version__}*
+$ twine upload dist/pymathics[_-]graph-${__version__}*
 ```
 
 
