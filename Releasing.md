@@ -45,7 +45,7 @@ Todo: turn this into a script in `admin-tools`
 
 # Release on Github
 
-Goto https://github.com/Mathics3/pymathics-graph/releases/news
+Goto https://github.com/Mathics3/pymathics-graph/releases/new
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
