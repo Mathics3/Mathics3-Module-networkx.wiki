@@ -29,8 +29,8 @@ Update `NEWS.md` from `ChangeLog`
 Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-	$ pyenv local 3.7.7  # Use a version that is not the most recent
-	$ pip install -e git://github.com/Mathics3/pymathics-graph.git#egg=pymathics-graph
+	$ pyenv local pyston-2.3.3  # Use a version that is not the most recent
+	$ pip install -e git+https://github.com/Mathics3/pymathics-graph.git#egg=pymathics-graph
 	$ mathicsscript
 	In[1]:= LoadModule["pymathics.graph"]
 	In[2]:= CompleteKaryTree[3, VertexLabels->True]
@@ -53,8 +53,7 @@ Todo: turn this into a script in `admin-tools`
 
 	$ git pull # to pull down new tag
     $ pushd /tmp/gittest
-	$ pyenv local 3.7.9
-	$ pip install -e git://github.com/Mathics3/pymathics-graph.git@${__version__}#egg=pymathics-graph
+	$ pip install -e git+https://github.com/Mathics3/pymathics-graph.git@${__version__}#egg=pymathics-graph
 	$ mathicsscript
 	In[1]:= LoadModule["pymathics.graph"]
 	In[2]:= CompleteKaryTree[3, VertexLabels->True]
