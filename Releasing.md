@@ -27,7 +27,10 @@ Update `NEWS.md` from `ChangeLog`
     $ git commit --amend .
     $ git push   # get CI testing going early
 
-# Check package from github
+# Check package from github, then...
+
+    $ get checkout master
+	$ git pull origin HEAD
 
 Todo: turn this into a script in `admin-tools`
 
