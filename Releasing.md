@@ -5,7 +5,6 @@
 - [Change version in pymathics-graph/version.py](#change-version-in-pymathics-graphversionpy)
 - [Make release branch:](#make-release-branch)
 - [Update Changes](#update-changes)
-- [Check package from github, then...](#check-package-from-github-then)
 - [Make packages and check](#make-packages-and-check)
 - [Release on Github](#release-on-github)
 - [Upload the release to PyPI](#upload-the-release-to-pypi)
@@ -37,7 +36,12 @@ update `__version__` in `pymathics/graph/version.py`
 
     $ make ChangeLog
 	$ codespell ChangeLog
-    # Fix errors and rename to ChangeLog.spell-corrected
+
+
+If there are errors, fix the errors and:
+
+
+    $ mv -v ChangeLog.spell-corrected
     $ mv -v ChangeLog.orig ChangeLog
     $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
 
@@ -47,7 +51,7 @@ Update `NEWS.md` from `ChangeLog`
     $ git commit --amend .
     $ git push   # get CI testing going early
 
-# Check package from github, then...
+Check Package from GitHub and then:
 
     $ get checkout master
 	$ git pull origin HEAD
