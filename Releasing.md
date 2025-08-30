@@ -56,12 +56,12 @@ Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
 	$ pyenv local 3.13.5  # Use a version that is not the most recent
-	$ pip install -e git+https://github.com/Mathics3/pymathics-graph.git#egg=pymathics-graph
+	$ pip install -e git+https://github.com/Mathics3/pymathics-graph.git#egg=mathics3-graph
 	$ mathicsscript
 	In[1]:= LoadModule["pymathics.graph"]
 	In[2]:= CompleteKaryTree[3, VertexLabels->True]
 	Ctrl-D
-	$ pip uninstall pymathics-graph
+	$ pip uninstall mathics3-graph
 	$ popd
 
 # Make packages and check
@@ -79,12 +79,12 @@ Todo: turn this into a script in `admin-tools`
 
 	$ git pull # to pull down new tag
     $ pushd /tmp/gittest
-	$ pip install -e git+https://github.com/Mathics3/pymathics-graph.git@${__version__}#egg=pymathics-graph
+	$ pip install -e git+https://github.com/Mathics3/pymathics-graph.git@${__version__}#egg=mathics3-graph
 	$ mathicsscript
 	In[1]:= LoadModule["pymathics.graph"]
 	In[2]:= CompleteKaryTree[3, VertexLabels->True]
 	Ctrl-D
-	$ pip uninstall pymathics-graph
+	$ pip uninstall mathics3-graph
 	$ popd
 
 # Upload the release to PyPI
