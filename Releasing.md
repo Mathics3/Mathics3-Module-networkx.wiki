@@ -1,6 +1,22 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Get latest sources:](#get-latest-sources)
+- [Change version in pymathics-graph/version.py](#change-version-in-pymathics-graphversionpy)
+- [Make release branch:](#make-release-branch)
+- [Update Changes](#update-changes)
+- [Check package from github, then...](#check-package-from-github-then)
+- [Make packages and check](#make-packages-and-check)
+- [Release on Github](#release-on-github)
+- [Upload the release to PyPI](#upload-the-release-to-pypi)
+- [Post-Release](#post-release)
+
+<!-- markdown-toc end -->
 # Get latest sources:
 
     $ git pull
+
+If we are tracking an API change, check `.github/workflows` to see if we can use PyPI packages instead of GitHub repositories.
 
 # Change version in pymathics-graph/version.py
 
@@ -20,6 +36,10 @@ update `__version__` in `pymathics/graph/version.py`
 # Update Changes
 
     $ make ChangeLog
+	$ codespell ChangeLog
+    # Fix errors and rename to ChangeLog.spell-corrected
+    $ mv -v ChangeLog.orig ChangeLog
+    $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
 
 Update `NEWS.md` from `ChangeLog`
 
