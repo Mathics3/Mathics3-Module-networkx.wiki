@@ -67,7 +67,7 @@ Todo: turn this into a script in `admin-tools`
 # Make packages and check
 
     $ (cd ./admin-tools && bash ./make-dist.sh)
-	$ twine check dist/pymathics[_-]graph-$__version__*
+	$ twine check dist/mathics3_graph-$__version__*
 
 # Release on Github
 
@@ -91,7 +91,7 @@ Todo: turn this into a script in `admin-tools`
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/pymathics[_-]graph-${__version__}*
+$ twine upload dist/mathics3_graph-${__version__}*
 ```
 
 
