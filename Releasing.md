@@ -2,8 +2,9 @@
 **Table of Contents**
 
 - [Get latest sources:](#get-latest-sources)
-- [Change version in pymathics-graph/version.py](#change-version-in-pymathics-graphversionpy)
+- [Change version in Mathics3-Module-networkx/version.py](#change-version-in-mathics3-module-networkxversionpy)
 - [Make release branch:](#make-release-branch)
+- [Check that Mathics3 isn't broken with this code:](#check-that-mathics3-isnt-broken-with-this-code)
 - [Update Changes](#update-changes)
 - [Make packages and check](#make-packages-and-check)
 - [Release on Github](#release-on-github)
@@ -55,13 +56,13 @@ If there are errors, fix the errors and:
     $ mv -v ChangeLog.orig ChangeLog
     $ diff -u ChangeLog ChangeLog.spell-corrected > ChangeLog-spell-corrected.diff
 
-Update `NEWS.md` from `ChangeLog`
+# Update `NEWS.md` from `ChangeLog`
 
     $ make check
     $ git commit --amend .
     $ git push   # get CI testing going early
 
-Check Package from GitHub and then:
+# Check Package from GitHub and then:
 
     $ get checkout master
 	$ git pull origin HEAD
