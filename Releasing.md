@@ -13,30 +13,40 @@
 <!-- markdown-toc end -->
 # Get latest sources:
 
-    $ git pull
+```shell
+$ git pull
+```
 
 If we are tracking an API change, check `.github/workflows` to see if we can use PyPI packages instead of GitHub repositories.
 
-# Change version in pymathics-graph/version.py
+# Change version in Mathics3-Module-networkx/version.py
 
 On Mathics3/pymathics-graph master branch. For each release candidate:
 
 update `__version__` in `pymathics/graph/version.py`
 
-
+```shell
     $ source pymathics/graph/version.py # to set in POSIX shell
     $ echo $__version__
+```
 
 # Make release branch:
 
     $ git checkout -b release-$__version__
     $ git commit -m"Get ready for release $__version__" .
 
+# Check that Mathics3 isn't broken with this code:
+
+```shell
+$ make check
+```
+
 # Update Changes
 
-    $ make ChangeLog
-	$ codespell ChangeLog
-
+```shell
+$ make ChangeLog
+$ codespell ChangeLog
+```
 
 If there are errors, fix the errors and:
 
@@ -60,22 +70,35 @@ Todo: turn this into a script in `admin-tools`
 
 	$ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
 	$ pyenv local 3.13.5  # Use a version that is not the most recent
-	$ pip install -e git+https://github.com/Mathics3/pymathics-graph.git#egg=mathics3-graph
+	$ pip install -e git+https://github.com/Mathics3/Mathics3-Module-networkx.git#egg=mathics3-module-networkx
 	$ mathicsscript
 	In[1]:= LoadModule["pymathics.graph"]
 	In[2]:= CompleteKaryTree[3, VertexLabels->True]
 	Ctrl-D
-	$ pip uninstall mathics3-graph
+	$ pip uninstall mathics3-module-networkx
 	$ popd
 
 # Make packages and check
 
+    $ ./admin-tools/check-versions
     $ (cd ./admin-tools && bash ./make-dist.sh)
-	$ twine check dist/mathics3_graph-$__version__*
+	$ twine check dist/mathics3_module_networkx-$__version__*
+
+Go over what is in the ``dist`` directory, and remove unnecessary files in ``dist``.
+
+
+    $ tar -tvf ../dist/mathics3_module_networkx-${__version}.tar.gz
+
+Try out the wheel in a separate Python version
+
+    $ cd dist
+    $ pyenv local *not_currenv_python*
+    $ pip install mathics3_module_networkx-${__version__}-py3-none-any.whl
+    $ cd ..
 
 # Release on Github
 
-Goto https://github.com/Mathics3/pymathics-graph/releases/new
+Goto https://github.com/Mathics3/Mathics3-Module-networkx/releases/new
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
@@ -83,19 +106,19 @@ Todo: turn this into a script in `admin-tools`
 
 	$ git pull # to pull down new tag
     $ pushd /tmp/gittest
-	$ pip install -e git+https://github.com/Mathics3/pymathics-graph.git@${__version__}#egg=mathics3-graph
+	$ pip install -e git+https://github.com/Mathics3/Mathics3-Module-networkx.git@${__version__}#egg=mathics3-module-networkx
 	$ mathicsscript
 	In[1]:= LoadModule["pymathics.graph"]
 	In[2]:= CompleteKaryTree[3, VertexLabels->True]
 	Ctrl-D
-	$ pip uninstall mathics3-graph
+	$ pip uninstall mathics3-module-networkx
 	$ popd
 
 # Upload the release to PyPI
 
 Upload it to PyPI with twine
 ```bash
-$ twine upload dist/mathics3_graph-${__version__}*
+$ twine upload dist/mathics3_module_networkx-${__version__}*
 ```
 
 
