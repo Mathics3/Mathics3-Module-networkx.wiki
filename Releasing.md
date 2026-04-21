@@ -6,6 +6,8 @@
 - [Make release branch:](#make-release-branch)
 - [Check that Mathics3 isn't broken with this code:](#check-that-mathics3-isnt-broken-with-this-code)
 - [Update Changes](#update-changes)
+- [Update `NEWS.md` from `ChangeLog`](#update-newsmd-from-changelog)
+- [Check Package from GitHub and then:](#check-package-from-github-and-then)
 - [Make packages and check](#make-packages-and-check)
 - [Release on Github](#release-on-github)
 - [Upload the release to PyPI](#upload-the-release-to-pypi)
