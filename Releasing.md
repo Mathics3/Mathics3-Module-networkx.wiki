@@ -24,10 +24,6 @@ If we are tracking an API change, check `.github/workflows` to see if we can use
 
 # Change version in Mathics3-Module-networkx/version.py
 
-On Mathics3/pymathics-graph master branch. For each release candidate:
-
-update `__version__` in `pymathics/graph/version.py`
-
 ```shell
     $ source pymathics/graph/version.py # to set in POSIX shell
     $ echo $__version__
